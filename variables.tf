@@ -9,6 +9,10 @@ Optional:
     - tags
     - model_source (block):
         - copy_from (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -19,6 +23,11 @@ EOT
     model_source = optional(list(object({
       copy_from = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
